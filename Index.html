@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NammaReels — Reels &amp; Video Creation, Bengaluru</title>
+  <meta name="description" content="NammaReels: Make Reels with us — we're here to shoot your story. Affordable Reels, video editing, creative shoots, and social media content for businesses in Bengaluru.">
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (Matched to Business Card 1000277341.png)
+       ========================================================================== */
+    :root {
+      --cream-bg: #FBF6EC;
+      --cream-soft: #FAF4E8;
+      --cream-card: #FFFFFF;
+      --obsidian: #0D0D0D;
+      --black: #000000;
+      --text-main: #0D0D0D;
+      --text-muted: #4A4640;
+      --border-subtle: rgba(13, 13, 13, 0.14);
+      --border-strong: rgba(13, 13, 13, 0.85);
+      --shadow-soft: 0 10px 30px rgba(13, 13, 13, 0.06);
+      --shadow-pill: 0 14px 36px rgba(0, 0, 0, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR / LOCATION BADGE
+       ========================================================================== */
+    .top-nav {
+      position: relative;
+      z-index: 20;
+      padding: 20px 0 12px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--obsidian);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Bengaluru pin badge matching the top-right corner of the card */
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--black);
+      padding-bottom: 4px;
+      border-bottom: 2.5px solid var(--black);
+    }
+
+    .location-badge svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--obsidian);
+      background-color: rgba(13, 13, 13, 0.07);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #16A34A;
+      flex-shrink: 0;
+    }
+
+    /* Dedicated Booking Hours Strip */
+    .hours-strip {
+      background-color: var(--obsidian);
+      color: var(--cream-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-pill);
+      margin-bottom: 12px;
+    }
+
+    .hours-intro h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hours-intro p {
+      font-size: 0.88rem;
+      color: rgba(251, 246, 236, 0.78);
+    }
+
+    .hours-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .hours-card {
+      background-color: rgba(251, 246, 236, 0.08);
+      border: 1px solid rgba(251, 246, 236, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    .hours-day {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(251, 246, 236, 0.68);
+      margin-bottom: 4px;
+    }
+
+    .hours-time {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream-bg);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (Recreated Swooping Black Curve + Film Strip + Viewfinder)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 20px 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      background-color: var(--cream-soft);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Left black swooping visual panel with viewfinder aperture & film strip */
+    .hero-graphic {
+      position: relative;
+      background: radial-gradient(circle at 30% 30%, #242424 0%, #050505 68%, #000000 100%);
+      color: var(--cream-bg);
+      padding: 56px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      overflow: hidden;
+    }
+
+    /* Decorative curved swoosh divider on desktop */
+    .hero-graphic::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 140% 90% at 110% 50%, transparent 62%, rgba(251, 246, 236, 0.12) 62.5%, transparent 64%);
+    }
+
+    .aperture-emblem {
+      position: relative;
+      z-index: 2;
+      width: 170px;
+      height: 170px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-grid:hover .aperture-emblem {
+      transform: rotate(18deg) scale(1.03);
+    }
+
+    .film-strip-svg {
+      position: absolute;
+      left: -20px;
+      bottom: -12px;
+      width: 120%;
+      max-width: 420px;
+      height: auto;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* Right hero text content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 12px 28px 44px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 5.4vw, 3.85rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline-wrap {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+      color: var(--obsidian);
+      line-height: 1.35;
+    }
+
+    /* Dynamic tapered underline stroke from business card */
+    .tapered-underline {
+      width: 100%;
+      max-width: 340px;
+      height: 14px;
+      margin: 6px auto 0;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      border: 2px solid var(--obsidian);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background-color: var(--obsidian);
+      color: var(--cream-bg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-primary:hover {
+      background-color: #242424;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--obsidian);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--obsidian);
+      color: var(--cream-bg);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. SHARED SECTION HEADER STYLES
+       ========================================================================== */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. SERVICES SECTION (4-Column Grid Matching Business Card Icons)
+       ========================================================================== */
+    .services-band {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--obsidian);
+    }
+
+    .service-icon-wrap {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background-color: var(--cream-bg);
+      color: var(--black);
+    }
+
+    .service-icon-wrap svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .service-title {
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       6. PRICING / PACKAGES SECTION (Editorial Cream & Obsidian Cards)
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--cream-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .price-card.featured {
+      background-color: var(--obsidian);
+      color: var(--cream-bg);
+      border-color: var(--obsidian);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .price-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--cream-bg);
+      color: var(--obsidian);
+      margin-bottom: 16px;
+    }
+
+    .price-card:not(.featured) .price-badge {
+      background-color: rgba(13, 13, 13, 0.08);
+      color: var(--obsidian);
+    }
+
+    .price-name {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-family: var(--font-sans);
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .price-meta {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-bottom: 20px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 26px;
+      flex-grow: 1;
+    }
+
+    .price-features li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .price-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+    }
+
+    .price-card .btn {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+    }
+
+    .price-card.featured .btn {
+      background-color: var(--cream-bg);
+      color: var(--obsidian);
+      border-color: var(--cream-bg);
+    }
+
+    .price-card.featured .btn:hover {
+      background-color: #FFFFFF;
+    }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. WHY WORK WITH US SECTION
+       ========================================================================== */
+    .why-box {
+      background-color: var(--obsidian);
+      color: var(--cream-bg);
+      border-radius: 28px;
+      padding: 44px 28px;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .why-box .section-label {
+      color: rgba(251, 246, 236, 0.65);
+    }
+
+    .why-box .section-title {
+      color: var(--cream-bg);
+    }
+
+    .why-box .section-subtitle {
+      color: rgba(251, 246, 236, 0.78);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .why-item {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background-color: rgba(251, 246, 236, 0.06);
+      border: 1px solid rgba(251, 246, 236, 0.14);
+    }
+
+    .why-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream-bg);
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .why-item h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .why-item p {
+      font-size: 0.9rem;
+      color: rgba(251, 246, 236, 0.76);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       8. CONTACT PILL BAR & FOOTER (Exact Match to Card Bottom Pill Bar)
+       ========================================================================== */
+    .footer-section {
+      padding: 56px 0 40px;
+    }
+
+    .footer-cta-heading {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .footer-cta-heading h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .footer-cta-heading p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Sleek rounded black contact pill bar */
+    .contact-pill-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      background-color: var(--black);
+      color: var(--cream-bg);
+      border-radius: 26px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .contact-pill-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--cream-bg);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .contact-pill-item:hover {
+      background-color: rgba(251, 246, 236, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .contact-pill-item svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .pill-divider {
+      display: none;
+      width: 1.5px;
+      height: 28px;
+      background-color: rgba(251, 246, 236, 0.35);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS (Tablet & Desktop)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hours-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hours-strip {
+        grid-template-columns: 1.1fr 1.3fr;
+        padding: 26px 36px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 0.92fr 1.28fr;
+        min-height: 440px;
+      }
+
+      .hero-graphic {
+        min-height: 100%;
+        padding: 48px 40px;
+        clip-path: path('M 0 0 L 420 0 C 310 120, 320 300, 120 440 L 0 440 Z');
+      }
+
+      .hero-content {
+        padding: 48px 56px 48px 24px;
+        text-align: left;
+      }
+
+      .tapered-underline {
+        margin: 6px 0 0;
+      }
+
+      .hero-desc {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .why-box {
+        padding: 56px 48px;
+      }
+
+      /* Horizontal pill bar on desktop matching the exact card bottom bar */
+      .contact-pill-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        border-radius: var(--radius-pill);
+        padding: 16px 32px;
+        gap: 8px;
+      }
+
+      .pill-divider {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.78rem;
+      }
+
+      .contact-pill-item {
+        font-size: 0.92rem;
+      }
+    }
+    .brand-logo { display:inline-flex; align-items:center; gap:9px; font-family:var(--font-serif); font-weight:800; font-size:1.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TOP NAVIGATION & BENGALURU LOCATION BADGE
+       ===================================================================== -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="NammaReels">
+        <!-- Business-card aperture/play logo -->
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#0D0D0D"/>
+          <g transform="translate(6 6) scale(0.14)">
+            <circle cx="100" cy="100" r="92" fill="#FBF6EC"/>
+            <g stroke="#0D0D0D" stroke-width="10" stroke-linecap="round">
+              <line x1="134" y1="100" x2="178" y2="145"/>
+              <line x1="134" y1="100" x2="178" y2="145" transform="rotate(60 100 100)"/>
+              <line x1="134" y1="100" x2="178" y2="145" transform="rotate(120 100 100)"/>
+              <line x1="134" y1="100" x2="178" y2="145" transform="rotate(180 100 100)"/>
+              <line x1="134" y1="100" x2="178" y2="145" transform="rotate(240 100 100)"/>
+              <line x1="134" y1="100" x2="178" y2="145" transform="rotate(300 100 100)"/>
+            </g>
+            <circle cx="100" cy="100" r="42" fill="#0D0D0D"/>
+            <path d="M91 82L121 100L91 118Z" fill="#FBF6EC"/>
+          </g>
+        </svg>
+        <span>NammaReels</span>
+      </a>
+      <!-- Location Badge & Availability (Matches top-right of business card) -->
+      <div class="nav-right">
+        <div class="location-badge" aria-label="Based in Bengaluru">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span>BENGALURU</span>
+        </div>
+        <div class="availability-pill" aria-label="Shoot hours">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>Mon–Sat: 8:30–11:30 PM &bull; Sun: 11:30 AM–9:30 PM</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION (Business Card Aesthetic)
+         =================================================================== -->
+    <section class="hero" aria-label="Hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Swooping Black Graphic Panel -->
+          <div class="hero-graphic" aria-hidden="true">
+            <!-- Business-card aperture/play logo -->
+            <svg class="aperture-emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="92" fill="#FBF6EC"/>
+              <g stroke="#0D0D0D" stroke-width="10" stroke-linecap="round">
+                <line x1="134" y1="100" x2="178" y2="145"/>
+                <line x1="134" y1="100" x2="178" y2="145" transform="rotate(60 100 100)"/>
+                <line x1="134" y1="100" x2="178" y2="145" transform="rotate(120 100 100)"/>
+                <line x1="134" y1="100" x2="178" y2="145" transform="rotate(180 100 100)"/>
+                <line x1="134" y1="100" x2="178" y2="145" transform="rotate(240 100 100)"/>
+                <line x1="134" y1="100" x2="178" y2="145" transform="rotate(300 100 100)"/>
+              </g>
+              <circle cx="100" cy="100" r="42" fill="#0D0D0D"/>
+              <path d="M91 82L121 100L91 118Z" fill="#FBF6EC"/>
+            </svg>
+
+            <!-- Film Strip Accent SVG -->
+            <svg class="film-strip-svg" viewBox="0 0 420 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 78 Q120 12 260 58 T430 22" stroke="#FBF6EC" stroke-width="34" stroke-opacity="0.92"/>
+              <path d="M-10 78 Q120 12 260 58 T430 22" stroke="#0D0D0D" stroke-width="24"/>
+              <path d="M-10 78 Q120 12 260 58 T430 22" stroke="#FBF6EC" stroke-width="16" stroke-dasharray="14 14"/>
+              <path d="M-10 78 Q120 12 260 58 T430 22" stroke="#0D0D0D" stroke-width="6" stroke-dasharray="14 14"/>
+            </svg>
+          </div>
+
+          <!-- Right Editorial Content -->
+          <div class="hero-content">
+            <span class="hero-eyebrow">Mon–Sat Nights (8:30–11:30 PM) &bull; Sun (11:30 AM–9:30 PM)</span>
+            <h1 class="hero-title">REELS &amp;<br>VIDEO CREATION</h1>
+
+            <div class="hero-tagline-wrap">
+              <p class="hero-tagline">Make Reels with us — we’re here to shoot your story.</p>
+              <!-- Tapered curved underline stroke matching card -->
+              <svg class="tapered-underline" viewBox="0 0 360 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 13C110 2 245 2 356 8C245 7 112 9 4 15Z" fill="#0D0D0D"/>
+              </svg>
+            </div>
+
+            <p class="hero-desc">
+              Scroll-stopping Instagram Reels and short-form video creation at honest, pocket-friendly rates starting at <strong>₹299</strong>. Flexible shoots designed around peak evening vibes and Sunday daylight across Bengaluru.
+            </p>
+
+            <div class="hero-actions">
+              <a href="https://wa.me/917483146634" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                <span>WhatsApp Us</span>
+              </a>
+              <a href="https://www.instagram.com/awsmsajjad" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4.5"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>DM on Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BOOKING HOURS STRIP
+         =================================================================== -->
+    <section class="container" aria-label="Booking hours" style="padding-bottom: 32px;">
+      <div class="hours-strip">
+        <div class="hours-intro">
+          <h2>Booking &amp; Shoot Hours</h2>
+          <p>Flexible shoots designed around peak evening vibes and Sunday daylight.</p>
+        </div>
+        <div class="hours-cards">
+          <div class="hours-card">
+            <span class="hours-day">Nights (Mon – Sat)</span>
+            <span class="hours-time">8:30 PM – 11:30 PM</span>
+          </div>
+          <div class="hours-card">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time">11:30 AM – 9:30 PM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES SECTION (4-Column Grid Matching Card Icons)
+         =================================================================== -->
+    <section id="services" class="section services-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">What We Do</span>
+          <h2 class="section-title">Everything Your Brand Needs to Stand Out</h2>
+          <p class="section-subtitle">
+            Whether you run a bustling street food cart, a boutique clothing store, a cozy cafe, or a hotel in Bengaluru — we handle the shooting and editing end-to-end.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1. Reels & Short Videos (Clapperboard Play Icon) -->
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm5.5 4.2v6.6L15.5 13.5 9.5 10.2z"/>
+                <path d="M2.5 5.8L18.5 2l.7 2.8L3.2 8.6 2.5 5.8z" opacity="0.9"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Reels &amp; Short Videos</h3>
+            <p class="service-desc">
+              Vertical, trend-ready Reels crafted to grab attention in the first 3 seconds and bring local Bengaluru footfall to your shop.
+            </p>
+          </article>
+
+          <!-- 2. Video Editing (Magic Wand Icon) -->
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l2.6-2.6a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0l-2.6 2.6zM3.3 17.7a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l8.6-8.6-3-3-8.6 8.6z"/>
+                <path d="M8 2l.6 1.8L10.4 4.4l-1.8.6L8 6.8l-.6-1.8-1.8-.6 1.8-.6L8 2zm12 10l.5 1.5L22 14l-1.5.5L20 16l-.5-1.5L18 14l1.5-.5L20 12z"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Video Editing</h3>
+            <p class="service-desc">
+              Smooth transitions, beat-synced cuts, crisp captions, color grading, and trending audio — even from clips you already filmed.
+            </p>
+          </article>
+
+          <!-- 3. Creative Shoots (Camera Icon) -->
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 4L7.17 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.17L15 4H9zm3 14a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Creative Shoots</h3>
+            <p class="service-desc">
+              On-location shooting for food pours, outfit fit checks, hotel room walkthroughs, product close-ups, and grand openings.
+            </p>
+          </article>
+
+          <!-- 4. Social Media Content (Growth Chart Arrow Icon) -->
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 19h3v-6H4v6zm5.5 0h3V9h-3v10zM15 19h3V5h-3v14z"/>
+                <path d="M3 12l5-5 4 3 6.5-6.5L17 2h5v5l-1.5-1.5L12 14l-4-3-3.6 3.6L3 12z"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Social Media Content</h3>
+            <p class="service-desc">
+              Consistent monthly content packs built to showcase your offers, boost reach, and turn viewers into paying customers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PACKAGES / PRICING PREVIEW SECTION
+         =================================================================== -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Budget-Friendly Pricing</span>
+          <h2 class="section-title">Easy Starting Rates — Built for Local Shops</h2>
+          <p class="section-subtitle">
+            Low-risk, pocket-friendly rates for Bengaluru local shops, street food stalls, cafes, boutiques, and hotels.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Edit-Only Reel -->
+          <article class="price-card">
+            <span class="price-badge">Remote Option</span>
+            <h3 class="price-name">Edit-Only Reel</h3>
+            <div class="price-amount">₹299</div>
+            <p class="price-meta">Per Reel &bull; No travel needed</p>
+            <ul class="price-features">
+              <li>Send your phone clips</li>
+              <li>We edit 1 Reel with music</li>
+              <li>Pacing, transitions &amp; captions</li>
+              <li>Edited &amp; delivered fast</li>
+            </ul>
+            <a href="https://wa.me/917483146634?text=Hi%2C%20I%20want%20to%20send%20clips%20for%20an%20Edit-Only%20Reel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Send Clips on WhatsApp</a>
+          </article>
+
+          <!-- Tier 2: Quick Basic Trial Reel (Featured) -->
+          <article class="price-card featured">
+            <span class="price-badge">Best First Step</span>
+            <h3 class="price-name">Quick Basic Trial Reel</h3>
+            <div class="price-amount">₹899</div>
+            <p class="price-meta">30–45 min shoot &bull; 1 Reel</p>
+            <ul class="price-features">
+              <li>1 edited Reel ready to post</li>
+              <li>Trending music &amp; clean cuts</li>
+              <li>Offer/location text overlays</li>
+              <li>Zero risk — try us once first</li>
+            </ul>
+            <a href="https://wa.me/917483146634" target="_blank" rel="noopener noreferrer" class="btn">Book Trial Reel</a>
+          </article>
+
+          <!-- Tier 3: Shop / Cafe Mini-Pack -->
+          <article class="price-card">
+            <span class="price-badge">Great Value</span>
+            <h3 class="price-name">Shop / Cafe Mini-Pack</h3>
+            <div class="price-amount">₹2,500</div>
+            <p class="price-meta">1–2 hr shoot &bull; 3 Reels</p>
+            <ul class="price-features">
+              <li>3 edited Reels ready to post</li>
+              <li>With offer &amp; location text</li>
+              <li>Best for cafes, boutiques &amp; food</li>
+              <li>Fast turnaround during the week</li>
+            </ul>
+            <a href="https://wa.me/917483146634" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp to Book</a>
+          </article>
+
+          <!-- Tier 4: Monthly Starter -->
+          <article class="price-card">
+            <span class="price-badge">Repeat Growth</span>
+            <h3 class="price-name">Monthly Starter</h3>
+            <div class="price-amount">₹4,199<span style="font-size:0.9rem;font-weight:500;">/mo</span></div>
+            <p class="price-meta">1 weekend visit / month</p>
+            <ul class="price-features">
+              <li>5 Reels ready to post</li>
+              <li>Reserved Sunday or night slot</li>
+              <li>Consistent brand look &amp; offers</li>
+              <li>DM &amp; WhatsApp support all week</li>
+            </ul>
+            <a href="https://www.instagram.com/awsmsajjad" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">DM for Monthly Plan</a>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          No hidden charges. WhatsApp or DM for a custom quote tailored to your business.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WHY WORK WITH US SECTION
+         =================================================================== -->
+    <section id="why-us" class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="why-box">
+          <div class="section-header" style="margin-bottom: 16px;">
+            <span class="section-label">Why Work With Us</span>
+            <h2 class="section-title">Two Creators. Zero Hassle. Fast Results.</h2>
+            <p class="section-subtitle">
+              Flexible shoots designed around peak evening vibes and Sunday daylight.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="why-num">01</div>
+              <h3>Nights &amp; Sundays</h3>
+              <p>Book Mon–Sat nights (8:30–11:30 PM) for lively evening scenes, or Sunday (11:30 AM–9:30 PM) for daylight and all-day shoots.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-num">02</div>
+              <h3>Mobile-First Viral Pacing</h3>
+              <p>Every Reel is shot and edited specifically for Instagram’s vertical feed with sharp hooks, smooth motion, and clear pricing/offers.</p>
+            </div>
+            <div class="why-item">
+              <div class="why-num">03</div>
+              <h3>Local Bengaluru Coverage</h3>
+              <p>Covering Jayanagar, Basavanagudi, Gandhi Bazaar, VV Puram, Koramangala, Indiranagar, Commercial Street, and nearby areas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       CONTACT PILL BAR & FOOTER (Recreated from Card Bottom Bar)
+       ===================================================================== -->
+  <footer id="contact" class="footer-section">
+    <div class="container">
+      <div class="footer-cta-heading">
+        <h2>Ready to Shoot Your Story?</h2>
+        <p>Tap any Instagram handle to DM us or tap a phone number to WhatsApp us for pricing.</p>
+      </div>
+
+      <!-- Exact Black Rounded Pill Bar from Business Card -->
+      <div class="contact-pill-bar" role="contentinfo" aria-label="Contact details">
+        <a href="https://www.instagram.com/awsmsajjad" target="_blank" rel="noopener noreferrer" class="contact-pill-item" aria-label="Instagram @awsmsajjad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@awsmsajjad</span>
+        </a>
+
+        <span class="pill-divider" aria-hidden="true"></span>
+
+        <a href="https://wa.me/917483146634" target="_blank" rel="noopener noreferrer" class="contact-pill-item" aria-label="WhatsApp +91 7483146634">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span>+91 7483146634</span>
+        </a>
+
+        <span class="pill-divider" aria-hidden="true"></span>
+
+        <a href="https://www.instagram.com/ig.mateen" target="_blank" rel="noopener noreferrer" class="contact-pill-item" aria-label="Instagram @ig.mateen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@ig.mateen</span>
+        </a>
+
+        <span class="pill-divider" aria-hidden="true"></span>
+
+        <a href="https://wa.me/918050507064" target="_blank" rel="noopener noreferrer" class="contact-pill-item" aria-label="WhatsApp +91 8050507064">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+          </svg>
+          <span>+91 8050507064</span>
+        </a>
+      </div>
+
+      <p class="footer-bottom">
+        &copy; 2026 NammaReels &mdash; Reels &amp; Video Creation, Bengaluru. Quality Reels at Reasonable Prices.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
